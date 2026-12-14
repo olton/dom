@@ -25,7 +25,7 @@ $.extend({
 $.fn.extend({
     scrollTop: function (val) {
         if (not(val)) {
-            return this.length === 0 ? undefined : this[0] === window ? scrollY : this[0].scrollTop;
+            return this.length === 0 ? undefined : this[0] === window ? window.scrollY : this[0].scrollTop;
         }
         return this.each(function () {
             if (this === window) {
@@ -38,7 +38,7 @@ $.fn.extend({
 
     scrollLeft: function (val) {
         if (not(val)) {
-            return this.length === 0 ? undefined : this[0] === window ? scrollX : this[0].scrollLeft;
+            return this.length === 0 ? undefined : this[0] === window ? window.scrollX : this[0].scrollLeft;
         }
         return this.each(function () {
             if (this === window) {

@@ -1,18 +1,29 @@
-const overriddenStop =  Event.prototype.stopPropagation;
-const overriddenPrevent =  Event.prototype.preventDefault;
+const patchedEventConstructors = new WeakSet();
 
-Event.prototype.stopPropagation = function(){
-    this.isPropagationStopped = true;
-    overriddenStop.apply(this, arguments);
-};
-Event.prototype.preventDefault = function(){
-    this.isPreventedDefault = true;
-    overriddenPrevent.apply(this, arguments);
-};
+function patchEventPrototype(EventConstructor) {
+    if (!EventConstructor || patchedEventConstructors.has(EventConstructor)) {
+        return;
+    }
 
-Event.prototype.stop = function(immediate){
-    return immediate ? this.stopImmediatePropagation() : this.stopPropagation();
-};
+    const overriddenStop = EventConstructor.prototype.stopPropagation;
+    const overriddenPrevent = EventConstructor.prototype.preventDefault;
+
+    EventConstructor.prototype.stopPropagation = function(){
+        this.isPropagationStopped = true;
+        overriddenStop.apply(this, arguments);
+    };
+    EventConstructor.prototype.preventDefault = function(){
+        this.isPreventedDefault = true;
+        overriddenPrevent.apply(this, arguments);
+    };
+    EventConstructor.prototype.stop = function(immediate){
+        return immediate ? this.stopImmediatePropagation() : this.stopPropagation();
+    };
+
+    patchedEventConstructors.add(EventConstructor);
+}
+
+patchEventPrototype(globalThis.Event);
 
 $.extend({
     events: [],
@@ -251,7 +262,7 @@ $.fn.extend({
     },
 
     fire: function(name, data){
-        let _name, e;
+        let _name;
 
         if (this.length === 0) {
             return ;
@@ -264,13 +275,14 @@ $.fn.extend({
             return this;
         }
 
-        e = new CustomEvent(_name, {
-            bubbles: true,
-            cancelable: true,
-            detail: data
-        });
-
         return this.each(function(){
+            const EventConstructor = this.ownerDocument?.defaultView?.CustomEvent || globalThis.CustomEvent;
+            patchEventPrototype(this.ownerDocument?.defaultView?.Event);
+            const e = new EventConstructor(_name, {
+                bubbles: true,
+                cancelable: true,
+                detail: data
+            });
             this.dispatchEvent(e);
         });
     }
@@ -294,6 +306,7 @@ $.fn.extend( {
 });
 
 $.ready = function(fn, options){
+    patchEventPrototype(document.defaultView?.Event);
     document.addEventListener('DOMContentLoaded', fn, (options || false));
 };
 

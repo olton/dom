@@ -1,16 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
     <title>Test index</title>
-</head>
-<body>
-<script type="module">
-    import { $ } from "../dist/dom.js";
-    $.info();
-    $(() => {
-        console.log($("html").attr("lang"))
-    })
-</script>
-</body>
+  </head>
+  <body>
+    <textarea name="text" id="text"></textarea>
+    <button id="myButton">Click me</button>
+    <script type="module">
+      import { $ } from '../dist/dom.js';
+      $.info();
+      $(() => {
+        console.log($('html').attr('lang'));
+      });
+
+      $('#text').on('change', (e) => {
+        console.log('Textarea value changed:', $('#text').val());
+      });
+
+      $('#myButton').on('click', (e) => {
+        $('#text').val('Button clicked!');
+      });
+    </script>
+  </body>
+</html>

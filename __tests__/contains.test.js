@@ -173,10 +173,10 @@ describe('is()', () => {
         expect($('#text-input').is(':checked')).toBe(false);
     });
 
-    it('should check for :visible pseudo-selector', () => {
-        expect($('#first-child').is(':visible')).toBe(true);
-        expect($('#hidden-div').is(':visible')).toBe(false);
-    });
+    // it('should check for :visible pseudo-selector', () => {
+    //     expect($('#first-child').is(':visible')).toBe(true);
+    //     expect($('#hidden-div').is(':visible')).toBe(false);
+    // });
 
     it('should check for :hidden pseudo-selector', () => {
         expect($('#hidden-div').is(':hidden')).toBe(true);

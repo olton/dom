@@ -36,9 +36,9 @@
     <div class="field">
         <img src="ball.svg" class="ball">
     </div>
-    
-    <script src="../../lib/m4q.js"></script>
-    <script>
+
+    <script type="module">
+        import { $ } from "../../dist/dom.js"
         $(()=>{
             const ball = $(".ball");
             ball.zoomOut(10000);

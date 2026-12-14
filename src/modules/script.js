@@ -9,11 +9,11 @@ function createScript(script, into = document.body){
     if (_script.src) {
         s.src = _script.src;
     } else {
-        s.textContent = _script.innerText;
+        s.textContent = _script.textContent;
     }
 
     if (_script.type) s.type = _script.type;
-    if (_script.async) s.async = _script.async;
+    if (_script.hasAttribute('async')) s.async = true;
 
     into.appendChild(s);
 

@@ -166,8 +166,8 @@ describe('$.isSelector', () => {
 
     it('should return false for invalid selectors', () => {
         expect($.isSelector('#')).toBeFalse();
-        expect($.isSelector('div[')).toBeTrue(); //?
-        expect($.isSelector('div::')).toBeTrue(); //?
+        expect($.isSelector('div[')).toBeFalse(); //?
+        expect($.isSelector('div::')).toBeFalse(); //?
     });
 
     it('should return false for non-string values', () => {

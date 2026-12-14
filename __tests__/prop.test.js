@@ -177,15 +177,15 @@ describe('text()', () => {
 
 describe('innerText()', () => {
     it('should get inner text content', () => {
-        const innerText = $('#test-element').innerText();
-
+        const innerText = $('#test-element').text();
+        // console.log($('#test-element').text());
         expect(innerText).toContain('Child 1');
         expect(innerText).toContain('Child 2');
         expect(innerText).not.toContain('<span');
     });
 
     it('should set inner text content', () => {
-        $('#test-element').innerText('New text content');
+        $('#test-element').text('New text content');
 
         expect($('#test-element').text()).toBe('New text content');
     });

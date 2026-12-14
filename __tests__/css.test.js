@@ -32,7 +32,7 @@ describe('style()', () => {
         expect(styles).toBeInstanceOf(CSSStyleDeclaration);
         expect(styles.width).toBe('100px');
         expect(styles.height).toBe('100px');
-        expect(styles.color).toBe('red');
+        expect(styles.color).toBe('rgb(255, 0, 0)');
     });
 
     it('should return computed style object when name is "all"', () => {
@@ -42,9 +42,9 @@ describe('style()', () => {
 
     it('should return specific style property when single name provided', () => {
         expect(testElement.style('width')).toBe('100px');
-        expect(testElement.style('color')).toBe('red');
-        expect(testElement.style('backgroundColor')).toBe('blue');
-        expect(testElement.style('background-color')).toBe('blue');
+        expect(testElement.style('color')).toBe('rgb(255, 0, 0)');
+        expect(testElement.style('backgroundColor')).toBe('rgb(0, 0, 255)');
+        expect(testElement.style('background-color')).toBe('rgb(0, 0, 255)');
     });
 
     it('should return object with specific properties when multiple names provided', () => {
@@ -52,7 +52,7 @@ describe('style()', () => {
         expect(result).toBeInstanceOf(Object);
         expect(result.width).toBe('100px');
         expect(result.height).toBe('100px');
-        expect(result.color).toBe('red');
+        expect(result.color).toBe('rgb(255, 0, 0)');
     });
 
     it('should handle scrollLeft and scrollTop properties', () => {
@@ -146,8 +146,9 @@ describe('removeStyle()', () => {
 
 describe('css()', () => {
     it('should get a style property when used as getter', () => {
+        console.log(testElement.css('color'))
         expect(testElement.css('width')).toBe('100px');
-        expect(testElement.css('color')).toBe('red');
+        expect(testElement.css('color')).toBe('rgb(255, 0, 0)');
     });
 
     it('should return all computed styles when key is "all"', () => {

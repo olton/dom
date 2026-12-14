@@ -108,7 +108,7 @@ $.extend({
         return Math.floor(Math.random()*(to-from+1)+from);
     },
     hasProp: hasProp,
-    dark: globalThis.matchMedia && globalThis.matchMedia('(prefers-color-scheme: dark)').matches,
+    dark: !!globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches,
 
     serializeToArray: function(form){
         const _form = $(form)[0];

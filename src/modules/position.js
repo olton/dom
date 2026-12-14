@@ -4,8 +4,8 @@ $.fn.extend({
             if (this.length === 0) return undefined;
             let rect = this[0].getBoundingClientRect();
             return {
-                top: rect.top + (window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0),
-                left: rect.left + (window.scrollX || window.pageXOffset || document.documentElement.scrollLeft || 0)
+                top: rect.top + (window.scrollY || window.scrollY || document.documentElement.scrollTop || 0),
+                left: rect.left + (window.scrollX || window.scrollX || document.documentElement.scrollLeft || 0)
             };
         }
 
@@ -17,8 +17,8 @@ $.fn.extend({
             // Получаем текущие координаты без рекурсивного вызова
             let currentRect = this.getBoundingClientRect();
             let currentOffset = {
-                top: currentRect.top + (window.scrollY || window.pageYOffset || 0),
-                left: currentRect.left + (window.scrollX || window.pageXOffset || 0)
+                top: currentRect.top + (window.scrollY || window.scrollY || 0),
+                left: currentRect.left + (window.scrollX || window.scrollX || 0)
             };
 
             if (position === "static") {

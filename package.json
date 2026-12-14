@@ -2,7 +2,7 @@
   "name": "@olton/dom",
   "title": "Dom",
   "description": "DOM - Work with HTML elements, animation HTML elements and props, and ajax routines. JQuery replacer.",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "main": "dist/dom.js",
   "type": "module",
   "types": "types/dom.d.ts",
@@ -41,12 +41,12 @@
     "test": "latte --dom --progress=none"
   },
   "devDependencies": {
-    "@olton/esbuild-plugin-progress": "^0.3.0",
-    "cross-env": "^7.0.3",
-    "esbuild": "^0.25.4",
-    "esbuild-plugin-replace": "^1.4.0",
+    "@olton/esbuild-plugin-progress": "^0.4.0",
+    "cross-env": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "esbuild-plugin-replace": "^2.0.0",
     "shx": "^0.4.0",
-    "@olton/latte": "^0.16.2"
+    "@olton/latte": "^0.17.5"
   },
   "dependencies": {
     "web-worker": "^1.5.0"
